@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Md Shawan Mia – MIS Student &amp; Future BI Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --cream:#faf7f2;--warm:#f5efe6;--ink:#0d0d0d;--ink2:#1a1a1a;
+  --muted:#6b6b6b;--accent:#e85d26;--accent2:#c9a84c;--border:#e0d8cc;
+  --ff-serif:'Playfair Display',serif;--ff-sans:'Outfit',sans-serif;
+}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff-sans);font-size:16px;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:64px;
+  background:rgba(250,247,242,.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--ff-serif);font-style:italic;font-weight:700;font-size:1.4rem;color:var(--ink);}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-cta{background:var(--ink);color:#fff;padding:.5rem 1.3rem;border-radius:50px;font-weight:600;font-size:.82rem;text-decoration:none;transition:background .2s;}
+.nav-cta:hover{background:var(--accent);}
+
+/* ── HERO — DESKTOP ── */
+#home{
+  min-height:100vh;padding-top:64px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 90% 80% at 50% 30%,#fde9c4 0%,#faf4ea 40%,#faf7f2 80%);
+}
+.hero-inner{
+  position:relative;width:100%;
+  height:calc(100vh - 64px);min-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;
+}
+.hero-photo-wrap{
+  position:absolute;left:50%;top:0;transform:translateX(-50%);
+  z-index:2;width:clamp(280px,36vw,460px);
+  animation:photoIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-photo-wrap img{
+  width:100%;height:auto;display:block;object-fit:cover;object-position:top center;
+  border-radius:12px;max-height:70vh;
+  border:4px solid var(--accent);
+  outline:2px solid var(--ink);
+  outline-offset:4px;
+  box-shadow:0 0 0 8px rgba(232,93,38,.15),0 20px 60px rgba(0,0,0,.15);
+}
+.hero-badge{
+  position:absolute;left:5%;top:46%;z-index:3;
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:50px;
+  padding:.45rem 1.1rem;font-size:.82rem;font-weight:600;color:var(--ink2);
+  backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.09);
+  animation:fadeIn 1s .4s ease both;
+}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-spec{
+  position:absolute;right:5%;top:44%;z-index:3;text-align:right;
+  font-size:.82rem;color:var(--muted);line-height:1.75;max-width:210px;
+  animation:fadeIn 1s .5s ease both;
+}
+.hero-spec strong{color:var(--ink2);}
+.hero-bottom{
+  position:relative;margin-top:auto;z-index:5;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding:0 4% 2.5%;gap:1rem;
+}
+.hero-name-big{
+  font-family:var(--ff-sans);font-weight:900;
+  font-size:clamp(3.5rem,9vw,8.5rem);line-height:.9;
+  letter-spacing:-4px;color:var(--ink);text-transform:uppercase;
+  animation:slideUp 1s .2s ease both;
+}
+.hero-title-big{
+  font-family:var(--ff-sans);font-weight:900;
+  font-size:clamp(1.5rem,3.8vw,3.5rem);line-height:1.05;
+  letter-spacing:-1.5px;color:var(--ink);text-transform:uppercase;
+  text-align:right;animation:slideUp 1s .3s ease both;
+}
+.hero-title-big span{color:var(--accent);}
+
+/* ── HERO — MOBILE — CLEAN FINAL ── */
+@media(max-width:768px){
+  nav{height:58px;}
+  .nav-links{display:none;}
+
+  #home{
+    padding-top:58px;
+    overflow:visible;
+    min-height:100vh;
+    height:auto;
+  }
+
+  /* ── Hero container: column, everything centered ── */
+  .hero-inner{
+    height:auto;
+    min-height:calc(100vh - 58px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;      /* single source of truth: centers ALL children */
+    position:relative;
+    padding:24px 16px 32px;
+    box-sizing:border-box;
+  }
+
+  /* ── Photo ── */
+  .hero-photo-wrap{
+    position:relative;
+    left:auto;
+    top:auto;
+    transform:none;
+    animation:none;          /* kills photoIn keyframes which contain translateX(-50%) */
+    width:72vw;
+    max-width:300px;
+    margin:0 0 20px;
+    flex-shrink:0;
+  }
+
+  .hero-photo-wrap img{
+    width:100%;
+    height:auto;
+    display:block;
+    aspect-ratio:1 / 1.15;
+    object-fit:cover;
+    object-position:50% 10%;
+    border-radius:14px;
+    border:4px solid var(--accent);
+    outline:2px solid var(--ink);
+    outline-offset:4px;
+    box-shadow:0 0 0 8px rgba(232,93,38,.15), 0 16px 48px rgba(0,0,0,.18);
+  }
+
+  /* ── "Open to Opportunities" badge ── */
+  .hero-badge{
+    position:relative;
+    left:auto;
+    top:auto;
+    align-self:center;
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    margin:0 0 14px;
+    font-size:.8rem;
+    opacity:1 !important;
+    animation:none;
+  }
+
+  /* ── Specialization text ── */
+  .hero-spec{
+    position:relative;
+    right:auto;
+    top:auto;
+    align-self:center;
+    text-align:center;
+    width:90%;
+    max-width:300px;
+    margin:0 0 0;
+    font-size:.82rem;
+    line-height:1.7;
+    opacity:1 !important;
+    animation:none;
+  }
+
+  /* ── Name + Title block at bottom ── */
+  .hero-bottom{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    width:100%;
+    margin-top:auto;
+    padding:20px 5% 24px;
+    gap:6px;
+  }
+
+  /* "I AM SHAWAN" */
+  .hero-name-big{
+    width:100%;
+    font-size:clamp(2.8rem, 13vw, 5rem);
+    line-height:0.9;
+    letter-spacing:-2.5px;
+    text-align:center;
+    animation:slideUp 1s .3s ease both;
+  }
+
+  /* "MIS STUDENT & BI ANALYST" */
+  .hero-title-big{
+    width:100%;
+    font-size:clamp(1.1rem, 5.5vw, 1.8rem);
+    line-height:1.15;
+    letter-spacing:-0.5px;
+    text-align:center;
+    animation:slideUp 1s .5s ease both;
+  }
+}
+
+/* ── SECTION BASE ── */
+section{padding:90px 5%;}
+.sec-wrap{max-width:1100px;margin:0 auto;}
+.sec-head{margin-bottom:2.5rem;}
+.section-label{font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;display:block;}
+.section-title{font-family:var(--ff-serif);font-size:clamp(1.9rem,3.5vw,2.7rem);font-weight:700;line-height:1.15;color:var(--ink);}
+.divider{width:48px;height:3px;background:var(--accent);border-radius:2px;margin-top:.9rem;}
+
+/* ── ABOUT ── */
+#about{background:#fff;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:2rem;}}
+.about-bio p{color:#444;font-size:.96rem;line-height:1.85;margin-bottom:1rem;}
+.trait-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem;}
+.trait{padding:.35rem 1rem;border-radius:4px;font-size:.74rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--warm);color:var(--ink2);border:1px solid var(--border);}
+.trait.accent{background:var(--accent);color:#fff;border-color:var(--accent);}
+.info-card{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:1.75rem;margin-bottom:1.2rem;}
+.info-card h4{font-family:var(--ff-serif);font-size:1rem;font-style:italic;color:var(--accent);margin-bottom:.9rem;}
+.info-row{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.6rem;font-size:.87rem;color:#444;}
+.info-row .ico{color:var(--accent);flex-shrink:0;}
+
+/* ── EDUCATION ── */
+#education{background:var(--cream);}
+.edu-list{display:flex;flex-direction:column;gap:1.2rem;}
+.edu-card{display:grid;grid-template-columns:100px 1fr;gap:2rem;align-items:start;padding:2rem;background:#fff;border:1px solid var(--border);border-radius:12px;transition:box-shadow .25s,transform .25s;}
+@media(max-width:600px){.edu-card{grid-template-columns:1fr;gap:.75rem;}}
+.edu-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.07);transform:translateY(-3px);}
+.edu-year{font-weight:900;font-size:.78rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;line-height:1.5;}
+.edu-body h3{font-family:var(--ff-serif);font-size:1.08rem;font-weight:700;margin-bottom:.25rem;}
+.edu-body .inst{font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:.4rem;}
+.edu-body .meta{font-size:.82rem;color:#888;}
+.grade-pill{display:inline-flex;align-items:center;background:#f0faf5;border:1px solid #aee0c8;border-radius:50px;padding:.15rem .75rem;font-size:.72rem;font-weight:700;color:#1a8a56;margin-left:.4rem;}
+
+/* ── EXPERIENCE ── */
+#experience{background:#fff;}
+.exp-list{display:flex;flex-direction:column;gap:1.2rem;}
+.exp-card{padding:2rem;background:var(--cream);border:1px solid var(--border);border-radius:12px;position:relative;overflow:hidden;transition:box-shadow .25s;}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);border-radius:4px 0 0 4px;}
+.exp-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.06);}
+.exp-header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem;}
+.exp-role{font-family:var(--ff-serif);font-size:1.12rem;font-weight:700;}
+.exp-company{font-size:.84rem;font-weight:600;color:var(--accent);margin-top:.1rem;}
+.exp-period{background:var(--ink);color:#fff;border-radius:50px;padding:.2rem .85rem;font-size:.72rem;font-weight:600;height:fit-content;white-space:nowrap;}
+.exp-card p{color:#555;font-size:.92rem;line-height:1.78;}
+.exp-tags{margin-top:.85rem;}
+.exp-tag{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:4px;padding:.15rem .6rem;font-size:.7rem;font-weight:700;color:var(--muted);margin-right:.3rem;margin-bottom:.25rem;text-transform:uppercase;}
+
+/* ── CERTIFICATIONS ── */
+#certifications{background:var(--cream);}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.cert-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:2rem;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;}
+.cert-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);}
+.cert-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.08);}
+.cert-icon{font-size:2rem;margin-bottom:1rem;}
+.cert-card h3{font-family:var(--ff-serif);font-size:1.05rem;font-weight:700;margin-bottom:.5rem;line-height:1.35;color:var(--ink);}
+.cert-card p{color:var(--muted);font-size:.85rem;line-height:1.65;margin-bottom:1rem;}
+.cert-link{font-size:.8rem;color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+.cert-link:hover{border-color:var(--accent);}
+.sub-head{margin-top:3.5rem;margin-bottom:1.5rem;}
+.sub-title{font-family:var(--ff-serif);font-size:clamp(1.3rem,2vw,1.7rem);font-weight:700;color:var(--ink);}
+
+/* ── COURSES ── */
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;}
+.course-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;transition:border-color .2s,box-shadow .2s;}
+.course-card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(232,93,38,.1);}
+.course-ico{font-size:1.5rem;flex-shrink:0;}
+.course-card .name{font-size:.88rem;font-weight:700;margin-bottom:.15rem;color:var(--ink);}
+.course-card .provider{font-size:.76rem;color:var(--muted);}
+
+/* ── LEADERSHIP ── */
+#leadership{background:#fff;}
+.lead-list{display:flex;flex-direction:column;gap:1.2rem;}
+.lead-card{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;}
+.lead-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent2);border-radius:4px 0 0 4px;}
+.lead-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.07);transform:translateY(-3px);}
+.lead-role{font-family:var(--ff-serif);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.3rem;}
+.lead-org{font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:.6rem;}
+.lead-card p{color:var(--muted);font-size:.88rem;line-height:1.7;}
+
+/* ── AWARDS ── */
+#awards{background:var(--cream);}
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;}
+.award-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:box-shadow .2s,transform .2s;}
+.award-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.07);transform:translateY(-3px);}
+.award-ico{font-size:1.7rem;flex-shrink:0;margin-top:.1rem;}
+.award-card h3{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:.25rem;line-height:1.4;}
+.award-card p{font-size:.82rem;color:var(--muted);line-height:1.6;}
+
+/* ── SKILLS ── */
+#skills{background:#fff;}
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:2rem;}
+.skill-col{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:2rem;}
+.skill-col-title{font-size:.67rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;}
+.skill-item{margin-bottom:1.15rem;}
+.skill-name-row{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;margin-bottom:.45rem;color:var(--ink2);}
+.skill-name-row span{color:var(--muted);font-weight:400;font-size:.76rem;}
+.skill-bar{height:3px;background:var(--border);border-radius:3px;overflow:hidden;}
+.skill-fill{height:100%;border-radius:3px;background:var(--ink);transition:width 1.2s ease;}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{padding:.38rem .9rem;border-radius:6px;font-size:.77rem;font-weight:600;border:1px solid var(--border);background:#fff;color:var(--ink2);transition:all .2s;cursor:default;}
+.tag:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+.tag.hi{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* ── INTERESTS ── */
+#interests{background:var(--cream);}
+.interests-wrap{display:flex;flex-wrap:wrap;gap:.75rem;}
+.interest-pill{display:flex;align-items:center;gap:.55rem;background:#fff;border:1px solid var(--border);border-radius:50px;padding:.6rem 1.3rem;font-size:.86rem;font-weight:600;color:var(--ink2);transition:all .2s;cursor:default;}
+.interest-pill:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.interest-pill:hover .i-dot{background:#fff;}
+.i-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;transition:background .2s;}
+
+/* ── CONTACT ── */
+#contact{background:var(--ink);color:#fff;}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:3rem;}
+.contact-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;transition:background .2s;}
+.contact-card:hover{background:rgba(255,255,255,.09);}
+.c-label{font-size:.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.45rem;}
+.c-val{font-size:.92rem;color:#fff;word-break:break-all;}
+.c-val a{color:var(--accent2);text-decoration:none;}
+.c-val a:hover{text-decoration:underline;}
+.ref-section{margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.1);}
+.ref-section h4{font-size:.67rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1.5rem;}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:600px){.ref-grid{grid-template-columns:1fr;}}
+.ref-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:1.25rem;}
+.ref-card strong{color:#fff;font-size:.9rem;display:block;margin-bottom:.25rem;}
+.ref-card span{color:rgba(255,255,255,.5);font-size:.82rem;line-height:1.6;display:block;margin-bottom:.4rem;}
+.ref-card a{color:var(--accent2);font-size:.82rem;text-decoration:none;}
+
+/* ── FOOTER ── */
+footer{background:#080808;padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:var(--ff-serif);font-style:italic;font-size:1.2rem;color:rgba(255,255,255,.5);}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.3);}
+.footer-links{display:flex;gap:2rem;}
+.footer-links a{color:rgba(255,255,255,.4);font-size:.78rem;text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:#fff;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes photoIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease;}
+.reveal.will-animate{opacity:0;transform:translateY(28px);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){section{padding:64px 5%;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Shawan<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-photo-wrap">
+      <img src="Untitled design (2).png" alt="Md Shawan Mia" />
+    </div>
+    <div class="hero-badge"><div class="badge-dot"></div>&nbsp;Open to Opportunities</div>
+    <div class="hero-spec">
+      <strong>Specialized in</strong><br/>
+      AI &amp; Data Analytics,<br/>
+      Business Intelligence,<br/>
+      &amp; Information Systems.
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-name-big">I AM<br/>SHAWAN</div>
+      <div class="hero-title-big">MIS<br/>STUDENT &amp;<br/><span>BI ANALYST</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label">Who I Am</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-bio reveal">
+        <p>I'm <strong>Md Shawan Mia</strong>, a dedicated BBA student majoring in <strong>Management Information Systems</strong> at the University of Dhaka — one of Bangladesh's most prestigious institutions. I'm driven by a deep fascination with how technology and data reshape business decisions.</p>
+        <p>My professional journey includes real-world AI experience as a <strong>Data &amp; Voice Annotator at Intelsense AI</strong>, where I contributed to training machine learning models by annotating over 110 hours of voice and text data. I also serve as an <strong>English Instructor</strong> at Focus University Admission Coaching.</p>
+        <p>I actively volunteer with <strong>Bidyanondo Foundation</strong> and <strong>It's Humanity Foundation</strong>, hold a <strong>Board Scholarship</strong> for the HSC Exam, and am the <strong>DUQS Novice Quiz Champion 2023</strong>.</p>
+        <div class="trait-list">
+          <span class="trait accent">Critical Thinker</span>
+          <span class="trait">Tech-Driven</span>
+          <span class="trait">Leader</span>
+          <span class="trait">Data-Oriented</span>
+          <span class="trait">Cyber Curious</span>
+          <span class="trait">Adaptable</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="info-card">
+          <h4>Career Goal</h4>
+          <p style="color:#444;font-size:.92rem;line-height:1.78;">To become a <strong>Business Intelligence Analyst</strong> who leverages AI, advanced data analytics, and information systems to empower organizations with intelligent, data-driven strategies.</p>
+        </div>
+        <div class="info-card">
+          <h4>Quick Info</h4>
+          <div class="info-row"><span class="ico">📍</span> Banani, Dhaka, Bangladesh</div>
+          <div class="info-row"><span class="ico">🎓</span> University of Dhaka — BBA in MIS</div>
+          <div class="info-row"><span class="ico">🌐</span> Bangla (Native) · English (Fluent) · Spanish (A1)</div>
+          <div class="info-row"><span class="ico">📧</span> <a href="mailto:mdshawan1126@gmail.com" style="color:var(--ink2);text-decoration:none;">mdshawan1126@gmail.com</a></div>
+          <div class="info-row"><span class="ico">📞</span> 01995797283</div>
+          <div class="info-row"><span class="ico">🔗</span> <a href="https://www.linkedin.com/in/mdshawan-mia-314213282" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">LinkedIn Profile</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label">Academic Path</span>
+      <h2 class="section-title">Education</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-list">
+      <div class="edu-card reveal">
+        <div class="edu-year">2022 –<br/>Present</div>
+        <div class="edu-body">
+          <h3>Bachelor of Business Administration (BBA) — Management Information Systems</h3>
+          <div class="inst">University of Dhaka, Faculty of Business Studies</div>
+          <div class="meta">CGPA &nbsp;<span class="grade-pill">⭐ 3.93</span></div>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">2022</div>
+        <div class="edu-body">
+          <h3>Higher Secondary Certificate (HSC) — Humanities</h3>
+          <div class="inst">Adamjee Cantonment College, Dhaka</div>
+          <div class="meta">Board Scholarship Recipient &nbsp;<span class="grade-pill">⭐ GPA 5.00</span></div>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">2020</div>
+        <div class="edu-body">
+          <h3>Secondary School Certificate (SSC) — Science</h3>
+          <div class="inst">Banani Bidyaniketan School and College, Dhaka</div>
+          <div class="meta">Strong Analytical Foundation &nbsp;<span class="grade-pill">⭐ GPA 5.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label">Work History</span>
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="exp-list">
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Data &amp; Voice Annotator</div>
+            <div class="exp-company">Intelsense AI — Remote</div>
+          </div>
+          <div class="exp-period">Aug 2024 – Feb 2025</div>
+        </div>
+        <p>Annotated over <strong>110 hours</strong> of voice and text data to train and fine-tune machine learning models. Ensured high precision in NLP data quality assurance, contributing directly to AI model performance improvements.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">NLP</span><span class="exp-tag">Machine Learning</span>
+          <span class="exp-tag">Data Annotation</span><span class="exp-tag">Voice Data</span>
+          <span class="exp-tag">Quality Assurance</span>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">English Instructor</div>
+            <div class="exp-company">Focus University Admission Coaching — Dhaka</div>
+          </div>
+          <div class="exp-period">Aug 2024 – Present</div>
+        </div>
+        <p>Delivering structured English lessons covering grammar, comprehension, writing, and communication skills for university admission preparation. Developed strong mentorship aptitude and ability to simplify complex academic content.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Teaching</span><span class="exp-tag">Academic Mentorship</span>
+          <span class="exp-tag">Communication</span><span class="exp-tag">Curriculum Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS & TRAINING -->
+<section id="certifications">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label">Achievements</span>
+      <h2 class="section-title">Certifications &amp; Training</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🌟</div>
+        <h3>Aspire Leadership Program 2025 — Cohort 3</h3>
+        <p>Empowered emerging leaders with advanced skills, mentorship, and opportunities to drive impactful change across communities and organizations globally.</p>
+        <a href="https://apply.aspireleaders.org/" target="_blank" class="cert-link">View Details →</a>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🤖</div>
+        <h3>AI/ML Bootcamp: Foundations and Applications</h3>
+        <p>Comprehensive virtual course covering the fundamentals and real-world applications of Artificial Intelligence and Machine Learning — models, algorithms, and deployment.</p>
+        <a href="https://csml2024.rahmanmsaidur.com/index.html#overview" target="_blank" class="cert-link">View Details →</a>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🌏</div>
+        <h3>Virtual Summer Course in Business &amp; Economics 2024</h3>
+        <p>Completed specialized coursework through the Faculty of Economics and Business at Universitas Brawijaya (FEB UB), Indonesia — gaining international academic exposure.</p>
+        <a href="https://feb.ub.ac.id/virtualsummer-course-in-business-economics/" target="_blank" class="cert-link">View Details →</a>
+      </div>
+    </div>
+
+    <div class="sub-head reveal">
+      <span class="section-label">Continuous Learning</span>
+      <h3 class="sub-title">Professional Courses</h3>
+      <div class="divider"></div>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card reveal">
+        <div class="course-ico">📊</div>
+        <div><div class="name">Google Data Analytics</div><div class="provider">Google · Coursera</div></div>
+      </div>
+      <div class="course-card reveal">
+        <div class="course-ico">⚡</div>
+        <div><div class="name">Prompt Engineering for AI</div><div class="provider">DeepLearning.AI</div></div>
+      </div>
+      <div class="course-card reveal">
+        <div class="course-ico">📋</div>
+        <div><div class="name">Advanced Excel Skills for Business</div><div class="provider">Coursera</div></div>
+      </div>
+      <div class="course-card reveal">
+        <div class="course-ico">🌐</div>
+        <div><div class="name">Fundamentals of CCNA &amp; Networking</div><div class="provider">Creative IT Institute</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP & VOLUNTEERING -->
+<section id="leadership">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label">Community Impact</span>
+      <h2 class="section-title">Leadership &amp; Volunteering Experience</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="lead-list">
+      <div class="lead-card reveal">
+        <div class="lead-role">Volunteer</div>
+        <div class="lead-org">It's Humanity Foundation</div>
+        <p>Supported education, livelihood training, and emergency relief efforts to empower marginalized communities across Bangladesh.</p>
+      </div>
+      <div class="lead-card reveal">
+        <div class="lead-role">Volunteer</div>
+        <div class="lead-org">Bidyanondo Foundation</div>
+        <p>Contributed to supporting underprivileged communities through food distribution, healthcare services, education programs, and environmental initiatives including plastic waste exchanges.</p>
+      </div>
+      <div class="lead-card reveal">
+        <div class="lead-role">Volunteer</div>
+        <div class="lead-org">Town Defence Party</div>
+        <p>Assisted the paramilitary auxiliary component of Bangladesh's Ansar and Village Defence Party in enhancing internal security and urban law enforcement initiatives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS & EXTRACURRICULAR -->
+<section id="awards">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label">Recognition &amp; Activities</span>
+      <h2 class="section-title">Awards &amp; Extracurricular Activities</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-ico">🏆</div>
+        <div>
+          <h3>Champion — DUQS Novice Quiz 2023</h3>
+          <p>Faculty of Business Studies (FBS), Dhaka University — demonstrated exceptional general knowledge and analytical quick-thinking.</p>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-ico">🎖️</div>
+        <div>
+          <h3>Scholarship Recipient — HSC Board Examination</h3>
+          <p>Merit-based board scholarship awarded for outstanding academic excellence, achieving a perfect GPA of 5.00.</p>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-ico">🏛️</div>
+        <div>
+          <h3>Development Wing Manager — Dhaka University MIS Club</h3>
+          <p>Led development initiatives, managed team operations, and coordinated club activities to advance the MIS student community at the University of Dhaka.</p>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-ico">🧩</div>
+        <div>
+          <h3>Member — Dhaka University Quiz Club</h3>
+          <p>Active participant in inter-university quiz competitions, intellectual challenges, and knowledge-sharing events.</p>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-ico">🚀</div>
+        <div>
+          <h3>Brand Promoter — Entrepreneur Development Club</h3>
+          <p>Handled brand promotion and marketing for startup culture events and business idea competitions at Dhaka University.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label">Capabilities</span>
+      <h2 class="section-title">Skills</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-wrap">
+      <div class="skill-col reveal">
+        <div class="skill-col-title">⚙️ Technical Skills</div>
+        <div class="skill-item">
+          <div class="skill-name-row">Python <span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">SQL <span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">C++ <span>Beginner</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:38%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">MS Office &amp; Advanced Excel <span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">Graphic Design &amp; Video Editing <span>Proficient</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">WordPress <span>Learning</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:25%"></div></div>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <div class="skill-col-title">🤝 Professional &amp; Soft Skills</div>
+        <div class="tag-cloud">
+          <span class="tag hi">Leadership</span>
+          <span class="tag hi">Digital Marketing</span>
+          <span class="tag">Critical Thinking</span>
+          <span class="tag">Negotiation</span>
+          <span class="tag">Team Management</span>
+          <span class="tag">Creative Execution</span>
+          <span class="tag">Public Speaking</span>
+          <span class="tag">Problem Solving</span>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <div class="skill-col-title">🌐 Languages</div>
+        <div class="skill-item">
+          <div class="skill-name-row">Bangla <span>Native</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">English <span>Fluent</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">Spanish <span>A1 — Beginner</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:18%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label">What Drives Me</span>
+      <h2 class="section-title">Interests</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="interests-wrap reveal">
+      <div class="interest-pill"><div class="i-dot"></div> Information Systems &amp; Technology</div>
+      <div class="interest-pill"><div class="i-dot"></div> Cybersecurity</div>
+      <div class="interest-pill"><div class="i-dot"></div> Leadership &amp; Entrepreneurship Development</div>
+      <div class="interest-pill"><div class="i-dot"></div> Human Psychology</div>
+      <div class="interest-pill"><div class="i-dot"></div> Social Compliance &amp; Politics</div>
+      <div class="interest-pill"><div class="i-dot"></div> Visiting Historical Places</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <span class="section-label" style="color:var(--accent2);">Get In Touch</span>
+      <h2 class="section-title" style="color:#fff;">Let's Connect</h2>
+      <div class="divider" style="background:var(--accent2);"></div>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <div class="c-label">Email</div>
+        <div class="c-val"><a href="mailto:mdshawan1126@gmail.com">mdshawan1126@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="c-label">Phone</div>
+        <div class="c-val">+880 1995 797 283</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-label">Location</div>
+        <div class="c-val">Banani, Dhaka, Bangladesh</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-label">LinkedIn</div>
+        <div class="c-val"><a href="https://www.linkedin.com/in/mdshawan-mia-314213282" target="_blank">linkedin.com/in/mdshawan-mia</a></div>
+      </div>
+    </div>
+    <div class="ref-section reveal">
+      <h4>Academic References</h4>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <strong>Dr. Md. Rakibul Hoque</strong>
+          <span>Professor &amp; Chairman<br/>Department of MIS, University of Dhaka</span>
+          <a href="mailto:rakibul@du.ac.bd">rakibul@du.ac.bd</a>
+        </div>
+        <div class="ref-card">
+          <strong>Dr. Rabeya Sultana</strong>
+          <span>Professor<br/>Department of MIS, University of Dhaka</span>
+          <a href="mailto:rabeya.mis@du.ac.bd">rabeya.mis@du.ac.bd</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Shawan.</div>
+  <div class="footer-copy">© 2025 Md Shawan Mia · All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => {
+    el.classList.add('will-animate');
+    obs.observe(el);
+  });
+
+  // Skill bar animation
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e
